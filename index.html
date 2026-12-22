@@ -79,6 +79,8 @@ function draw(){
  else send.removeAttribute('href');
 }
 send.onclick=()=>{if(!send.href)sum.textContent='Pehle koi item cart mein add karein.'};
+const n=new URLSearchParams(location.search).get('table');
+if(/^\d{1,3}$/.test(n)){table.value=n;table.readOnly=true}
 table.oninput=draw;draw();
 </script>
 </body>
